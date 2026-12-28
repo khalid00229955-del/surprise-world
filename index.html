@@ -1,59 +1,112 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surprise World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise World ✨</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff5f8;color:#333;text-align:center}
-header{background:linear-gradient(135deg,#ff5c8a,#a855f7);color:white;padding:55px 15px}
-h1{font-size:38px;margin:0 0 12px}
-header p{font-size:17px}
-main{padding:30px 15px}
-h2{color:#d63384}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:850px;margin:25px auto}
-.card{background:white;padding:25px 15px;border-radius:18px;box-shadow:0 5px 18px #00000012}
-.emoji{font-size:48px}
-button{background:#e83e8c;color:white;border:0;border-radius:25px;padding:12px 22px;font-size:16px;cursor:pointer}
-input{padding:13px;border:1px solid #ddd;border-radius:12px;width:90%;max-width:320px;margin:8px}
-#message{font-size:20px;color:#c02670;margin:20px}
-footer{padding:25px;background:#fce7f3}
+body{margin:0;background:#090909;color:#fff;font-family:Georgia,serif;text-align:center}
+header{padding:65px 15px 45px;background:radial-gradient(circle,#493511,#090909 70%)}
+h1{font-size:42px;color:#e8c36b;margin:10px}
+.gold{color:#e8c36b}
+p{line-height:1.7}
+main{padding:25px 15px;max-width:850px;margin:auto}
+h2{color:#e8c36b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:25px 0}
+.card{background:#171717;border:1px solid #a98137;border-radius:15px;padding:20px 8px}
+.card span{font-size:35px}
+button{background:linear-gradient(120deg,#f5d98b,#a87927);color:#17100a;border:0;border-radius:25px;padding:13px 22px;font-weight:bold;margin:7px;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;border-radius:10px;border:1px solid #b38a3b;background:#171717;color:white;font-size:16px}
+textarea{min-height:100px}
+.panel{background:#151515;padding:22px;border:1px solid #88652b;border-radius:18px;margin:22px 0}
+#result{display:none;background:#211a0d;border:1px solid #e8c36b;padding:22px;border-radius:15px;margin-top:20px}
+#photoPreview{max-width:180px;max-height:180px;border-radius:15px;margin:12px auto;display:none}
+footer{padding:30px;color:#c9a75d}
 </style>
 </head>
 <body>
 <header>
-<h1>Surprise World ✨</h1>
-<p>Make Every Moment Special ❤️</p>
+<div class="gold">✦ ✧ ✦</div>
+<h1>Surprise World</h1>
+<p>Make Every Moment Magical ❤️</p>
+<p class="gold">A Little Surprise, A Lifetime Memory</p>
 </header>
+
 <main>
-<h2>Choose Your Surprise</h2>
+<h2>Choose Your Special Moment</h2>
 <div class="grid">
-<div class="card"><div class="emoji">🎂</div><h3>Birthday</h3><button onclick="choose('Birthday')">Explore</button></div>
-<div class="card"><div class="emoji">❤️</div><h3>Love</h3><button onclick="choose('Love')">Explore</button></div>
-<div class="card"><div class="emoji">💍</div><h3>Anniversary</h3><button onclick="choose('Anniversary')">Explore</button></div>
-<div class="card"><div class="emoji">🎉</div><h3>Special Occasions</h3><button onclick="choose('Special Occasion')">Explore</button></div>
+<div class="card"><span>🎂</span><h3>Birthday</h3><button onclick="pick('Birthday')">Choose</button></div>
+<div class="card"><span>❤️</span><h3>Love</h3><button onclick="pick('Love')">Choose</button></div>
+<div class="card"><span>💍</span><h3>Anniversary</h3><button onclick="pick('Anniversary')">Choose</button></div>
+<div class="card"><span>🎉</span><h3>Special Day</h3><button onclick="pick('Special Day')">Choose</button></div>
 </div>
-<h2>Create Your Personal Surprise 💌</h2>
-<input id="name" placeholder="Enter recipient name">
-<br>
-<button onclick="createSurprise()">Create Surprise</button>
-<div id="message"></div>
+
+<div class="panel">
+<h2>Create A Personal Surprise ✨</h2>
+<p class="gold" id="selected">Selected: Birthday</p>
+<input id="person" placeholder="Enter their name">
+<textarea id="urdu" placeholder="Apna khaas Urdu message yahan likhein..."></textarea>
+<label class="gold">Choose a photo</label>
+<input type="file" id="photo" accept="image/*">
+<img id="photoPreview">
+<button onclick="make()">Create My Surprise ❤️</button>
+</div>
+
+<div id="result">
+<h2 id="heading"></h2>
+<img id="showPhoto" style="max-width:180px;border-radius:15px">
+<p id="greeting" style="font-size:23px;color:#f2d58a"></p>
+<p id="urduShow" style="font-size:20px;direction:rtl"></p>
+<button onclick="speak()">🔊 Listen in English</button>
+<button onclick="share()">Share Surprise</button>
+</div>
 </main>
-<footer>Made with ❤️ at Surprise World</footer>
+
+<footer>Made with ❤️ | Surprise World ✨</footer>
+
 <script>
-let occasion="Special Occasion";
-function choose(type){
-occasion=type;
-document.getElementById("message").innerText=type+" Surprise selected!";
+let occasion="Birthday",imageData="";
+function pick(x){
+ occasion=x;
+ document.getElementById("selected").innerText="Selected: "+x;
 }
-function createSurprise(){
-let name=document.getElementById("name").value.trim();
-if(!name){alert("Please enter a name!");return;}
-let msg="Dear "+name+", wishing you a beautiful "+occasion+"! ❤️";
-document.getElementById("message").innerText=msg;
-let speech=new SpeechSynthesisUtterance(msg);
-speech.lang="en-US";
-speechSynthesis.speak(speech);
+document.getElementById("photo").addEventListener("change",function(e){
+ const f=e.target.files[0];
+ if(!f)return;
+ const reader=new FileReader();
+ reader.onload=function(){
+ imageData=reader.result;
+ document.getElementById("photoPreview").src=imageData;
+ document.getElementById("photoPreview").style.display="block";
+ };
+ reader.readAsDataURL(f);
+});
+function make(){
+ let n=document.getElementById("person").value.trim();
+ if(!n){alert("Please enter a name");return;}
+ document.getElementById("result").style.display="block";
+ document.getElementById("heading").innerText="A Special Surprise For "+n+" ✨";
+ document.getElementById("greeting").innerText="Happy "+occasion+", "+n+"! ❤️";
+ document.getElementById("urduShow").innerText=document.getElementById("urdu").value;
+ let p=document.getElementById("showPhoto");
+ p.src=imageData;
+ p.style.display=imageData?"block":"none";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+function speak(){
+ let n=document.getElementById("person").value;
+ let msg="Happy "+occasion+", "+n+". You are special. Wishing you happiness, love and beautiful memories.";
+ let s=new SpeechSynthesisUtterance(msg);
+ s.lang="en-US";
+ speechSynthesis.cancel();
+ speechSynthesis.speak(s);
+}
+function share(){
+ let text=document.getElementById("greeting").innerText+"\n"+document.getElementById("urduShow").innerText;
+ if(navigator.share)navigator.share({title:"A Special Surprise",text:text});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Message copied!"));
+ else alert(text);
 }
 </script>
 </body>
