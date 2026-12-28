@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff5f8;color:#333;text-align:center}
+header{background:linear-gradient(135deg,#ff5c8a,#a855f7);color:white;padding:55px 15px}
+h1{font-size:38px;margin:0 0 12px}
+header p{font-size:17px}
+main{padding:30px 15px}
+h2{color:#d63384}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:850px;margin:25px auto}
+.card{background:white;padding:25px 15px;border-radius:18px;box-shadow:0 5px 18px #00000012}
+.emoji{font-size:48px}
+button{background:#e83e8c;color:white;border:0;border-radius:25px;padding:12px 22px;font-size:16px;cursor:pointer}
+input{padding:13px;border:1px solid #ddd;border-radius:12px;width:90%;max-width:320px;margin:8px}
+#message{font-size:20px;color:#c02670;margin:20px}
+footer{padding:25px;background:#fce7f3}
+</style>
+</head>
+<body>
+<header>
+<h1>Surprise World ✨</h1>
+<p>Make Every Moment Special ❤️</p>
+</header>
+<main>
+<h2>Choose Your Surprise</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🎂</div><h3>Birthday</h3><button onclick="choose('Birthday')">Explore</button></div>
+<div class="card"><div class="emoji">❤️</div><h3>Love</h3><button onclick="choose('Love')">Explore</button></div>
+<div class="card"><div class="emoji">💍</div><h3>Anniversary</h3><button onclick="choose('Anniversary')">Explore</button></div>
+<div class="card"><div class="emoji">🎉</div><h3>Special Occasions</h3><button onclick="choose('Special Occasion')">Explore</button></div>
+</div>
+<h2>Create Your Personal Surprise 💌</h2>
+<input id="name" placeholder="Enter recipient name">
+<br>
+<button onclick="createSurprise()">Create Surprise</button>
+<div id="message"></div>
+</main>
+<footer>Made with ❤️ at Surprise World</footer>
+<script>
+let occasion="Special Occasion";
+function choose(type){
+occasion=type;
+document.getElementById("message").innerText=type+" Surprise selected!";
+}
+function createSurprise(){
+let name=document.getElementById("name").value.trim();
+if(!name){alert("Please enter a name!");return;}
+let msg="Dear "+name+", wishing you a beautiful "+occasion+"! ❤️";
+document.getElementById("message").innerText=msg;
+let speech=new SpeechSynthesisUtterance(msg);
+speech.lang="en-US";
+speechSynthesis.speak(speech);
+}
+</script>
+</body>
+</html>
