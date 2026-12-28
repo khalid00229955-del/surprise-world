@@ -1,145 +1,151 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surprise World ❤️</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:white;
+ margin:0;background:#080808;color:#fff;
  font-family:Georgia,serif;text-align:center;
- overflow-x:hidden;
 }
-header{
- padding:35px 15px;
- background:radial-gradient(circle,#493511,#090909 75%);
+.page{
+ min-height:100vh;padding:35px 18px 50px;
+ display:flex;align-items:center;justify-content:center;
 }
-h1{color:#e8c36b;font-size:36px}
-h2{color:#e8c36b}
-.gold{color:#e8c36b}
-main{padding:20px 15px;max-width:800px;margin:auto}
-p{line-height:1.8}
-button{
- background:linear-gradient(120deg,#f5d98b,#a87927);
- color:#17100a;border:0;border-radius:25px;
- padding:13px 22px;font-weight:bold;
- margin:8px;cursor:pointer;font-size:16px;
-}
-.gift-area{padding:65px 10px 45px}
-.gift-box{
- font-size:105px;cursor:pointer;
- animation:bounce 1.5s infinite;
-}
-.tap-text{
- color:#e8c36b;font-size:20px;
- letter-spacing:3px;font-weight:bold;margin-top:12px;
-}
-@keyframes bounce{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-13px)}
-}
-#surprise{display:none}
 .panel{
- background:#151515;padding:20px;
- border:1px solid #88652b;
- border-radius:18px;margin:20px 0;
+ width:100%;max-width:520px;
+ background:linear-gradient(145deg,#17130b,#080808);
+ border:1px solid #b78b35;border-radius:22px;
+ padding:28px 20px;box-shadow:0 0 30px #c18b3022;
 }
-input{
- width:100%;padding:13px;margin:10px 0;
- border-radius:10px;border:1px solid #b38a3b;
- background:#171717;color:white;font-size:16px;
+h1,h2{color:#e9c56b}
+h1{font-size:35px;margin:10px 0}
+h2{font-size:25px}
+p{line-height:1.8;color:#eee}
+.gold{color:#e9c56b}
+button,select,input{
+ font:inherit;border-radius:12px;padding:13px;
 }
-#photoPreview,#showPhoto{
- max-width:200px;max-height:220px;
- display:none;margin:15px auto;border-radius:15px;
- border:2px solid #b38a3b;
+button{
+ border:1px solid #e6c16c;background:#bd913c;color:#120d04;
+ font-weight:bold;cursor:pointer;margin:7px;
 }
-#message{
- direction:rtl;text-align:right;
- white-space:pre-wrap;line-height:2;
- font-size:18px;background:#17130c;
- border:1px solid #a98137;
- border-radius:15px;padding:20px;margin-top:20px;
+button.secondary{background:transparent;color:#f2d58e}
+button:disabled{opacity:.5}
+input,select{
+ width:100%;background:#171717;color:white;
+ border:1px solid #9c7838;margin:10px 0;
 }
-#celebration{
- color:#f5d98b;font-size:25px;padding:15px;
+.hidden{display:none!important}
+.gift{font-size:85px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+#cake{font-size:95px;margin:15px 0}
+.candle{display:inline-block;font-size:30px;margin:0 4px}
+#letter{
+ text-align:left;white-space:pre-line;
+ line-height:2;font-size:17px;
+ color:#f7e8c5;margin-top:20px;
 }
-.cake{
- font-size:85px;margin:15px;
- animation:cakeBounce 2s infinite;
+.photo{
+ width:100%;max-height:300px;object-fit:contain;
+ border-radius:15px;margin-top:15px;
 }
-@keyframes cakeBounce{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-8px)}
-}
-.roses{
- font-size:30px;letter-spacing:8px;
- animation:roseGlow 2s infinite alternate;
-}
-@keyframes roseGlow{
- from{transform:scale(1)}
- to{transform:scale(1.12)}
-}
-.confetti{
- position:fixed;top:-20px;
- width:9px;height:12px;
- background:#e8c36b;
- z-index:99;pointer-events:none;
- animation:fall linear forwards;
-}
-@keyframes fall{
- to{transform:translateY(110vh) rotate(720deg);opacity:0}
-}
-footer{padding:25px;color:#c9a75d}
+.small{font-size:13px;color:#bca77c}
+hr{border:0;border-top:1px solid #8d6b32;margin:22px 0}
+footer{color:#a99570;font-size:12px;margin-top:25px}
 </style>
 </head>
-
 <body>
 
-<div class="gift-area" id="giftArea">
- <div class="gift-box" onclick="openGift()">🎁</div>
- <div class="tap-text">✨ TAP YOUR SURPRISE ✨</div>
- <p class="gold">A Beautiful Birthday Surprise Awaits You ❤️</p>
-</div>
+<main class="page">
+<section class="panel">
 
-<div id="surprise">
-
-<header>
- <div class="gold">✦ ✧ ✦</div>
+<!-- WELCOME SCREEN -->
+<div id="startScreen">
+ <div class="gift">🎁</div>
  <h1>Surprise World</h1>
- <p>A Special Birthday Celebration ❤️</p>
-</header>
-
-<main>
-
-<div id="celebration">
- 🎉 Happy Birthday! 🎂
- <div class="cake">🎂</div>
- <div class="roses">🌹 🌹 🌹</div>
- <p class="gold">May Your Life Always Shine! ✨</p>
+ <p class="gold">✨ A Special Birthday Surprise ✨</p>
+ <p>Something beautiful is waiting for you...</p>
+ <button id="startBtn">🎉 START SURPRISE</button>
+ <p class="small">Tap to begin your surprise</p>
 </div>
 
-<div class="panel">
- <h2>❤️ میری پیاری سی جان ❤️</h2>
- <p class="gold">A Special Surprise Just For You</p>
-
- <input id="person" value="Meri Pyari Si Jaan" placeholder="Name">
-
- <label class="gold">Choose Your Special Photo</label>
- <input type="file" id="photo" accept="image/*">
- <img id="photoPreview" alt="Photo preview">
+<!-- NAME SCREEN -->
+<div id="nameScreen" class="hidden">
+ <div style="font-size:55px">🌹</div>
+ <h2>Welcome to Surprise World!</h2>
+ <p>What's your name?</p>
+ <input id="recipientName" type="text" maxlength="35"
+ placeholder="Enter your name">
+ <button id="continueBtn">CONTINUE ❤️</button>
 </div>
 
-<div id="showPhotoArea">
- <img id="showPhoto" alt="Special photo">
+<!-- BIRTHDAY SCREEN -->
+<div id="birthdayScreen" class="hidden">
+ <div style="font-size:45px">👑</div>
+ <h1>Happy Birthday!</h1>
+ <h2 id="nameHeading" class="gold"></h2>
+ <p>Today is your special day! ❤️</p>
+
+ <div id="cake">🎂</div>
+ <div id="candles">
+  <span class="candle">🕯️</span>
+  <span class="candle">🕯️</span>
+  <span class="candle">🕯️</span>
+ </div>
+
+ <p class="gold">Make a wish and blow out the candles!</p>
+ <button id="blowBtn">🎤 Blow Candles</button>
+ <button id="extinguishBtn" class="secondary">✨ Turn Off Candles</button>
+ <p id="micStatus" class="small"></p>
+
+ <div id="celebration" class="hidden">
+  <h2>🎉 Your Wish Is Special! 🎉</h2>
+  <p>May your life always be filled with happiness, peace and blessings. ❤️</p>
+  <div style="font-size:35px">🎊 🌹 🎊</div>
+ </div>
+
+ <hr>
+ <h2>A Special Message ❤️</h2>
+
+ <select id="language">
+  <option value="ur">اردو</option>
+  <option value="roman">Roman Urdu</option>
+  <option value="en">English</option>
+ </select>
+
+ <div id="shortMessage"></div>
+ <button id="fullLetterBtn" class="secondary">💌 Read Special Letter</button>
+ <div id="letter" class="hidden"></div>
+
+ <hr>
+ <h2>📸 Add a Special Photo</h2>
+ <input type="file" id="photoInput" accept="image/*">
+ <img id="photoPreview" class="photo hidden" alt="Birthday photo">
+
+ <hr>
+ <button id="musicBtn" class="secondary">🎵 Pause Music</button>
+ <button id="shareBtn">📲 Share Surprise</button>
+ <button id="replayBtn" class="secondary">🔁 Replay Welcome</button>
 </div>
 
-<button onclick="speak()">🔊 Listen in English</button>
-<button onclick="shareMessage()">Share Surprise ❤️</button>
+<footer>Made with ❤️ | Surprise World</footer>
+</section>
+</main>
 
-<div id="message">❤️ میری ہونے والی ہمسفر، میری محبت کے نام ❤️
+<script>
+const $ = id => document.getElementById(id);
+
+let audioContext = null;
+let musicTimer = null;
+let musicOn = false;
+let micStream = null;
+let micFrame = null;
+let candlesOut = false;
+
+const originalLetter = `❤️ میری ہونے والی ہمسفر، میری محبت کے نام ❤️
 
 سالگرہ بہت بہت مبارک ہو میری جان! 🥰
 
@@ -185,75 +191,222 @@ footer{padding:25px;color:#c9a75d}
 
 Happy Birthday Mare Piyare si Jan Wife! ❤️👑
 
-تم بہت خاص ہو، اور ہمیشہ میرے دل کی خاص رہو گی۔ ❤️</div>
+تم بہت خاص ہو، اور ہمیشہ میرے دل کی خاص رہو گی۔ ❤️`;
 
-</main>
-</div>
+const messages = {
+ ur: "سالگرہ بہت بہت مبارک ہو! ❤️ اللہ تمہیں ہمیشہ خوش رکھے، صحت، کامیابی اور سکون عطا فرمائے۔ آمین! 🤲",
+ roman: "Salgirah bohat bohat mubarak ho! ❤️ Allah tumhein hamesha khush rakhe, sehat, kamyabi aur sukoon ata farmaye. Ameen! 🤲",
+ en: "Happy Birthday! ❤️ May your life always be filled with happiness, good health, success and endless blessings. 🎂"
+};
 
-<footer>Made with ❤️ | Surprise World ✨</footer>
-
-<script>
-let photoData = "";
-
-function openGift(){
- document.getElementById("giftArea").style.display="none";
- document.getElementById("surprise").style.display="block";
- createConfetti();
- document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+function speak(text){
+ if(!("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = "en-US";
+ utterance.rate = 0.88;
+ utterance.pitch = 1;
+ const voices = speechSynthesis.getVoices();
+ const maleVoice = voices.find(v =>
+   /male|david|mark|daniel|james|guy/i.test(v.name)
+ );
+ const englishVoice = voices.find(v => v.lang && v.lang.startsWith("en"));
+ if(maleVoice) utterance.voice = maleVoice;
+ else if(englishVoice) utterance.voice = englishVoice;
+ speechSynthesis.speak(utterance);
 }
 
-function createConfetti(){
- for(let i=0;i<65;i++){
-  let piece=document.createElement("div");
-  piece.className="confetti";
-  piece.style.left=Math.random()*100+"vw";
-  piece.style.animationDuration=(2+Math.random()*3)+"s";
-  piece.style.animationDelay=Math.random()*2+"s";
-  piece.style.background=["#e8c36b","#fff0b3","#b88636","#ffffff"][Math.floor(Math.random()*4)];
-  document.body.appendChild(piece);
-  setTimeout(()=>piece.remove(),6000);
+function startMusic(){
+ try{
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return;
+  if(!audioContext) audioContext = new AudioCtx();
+  if(audioContext.state === "suspended") audioContext.resume();
+  if(musicOn) return;
+  musicOn = true;
+  $("musicBtn").textContent = "🎵 Pause Music";
+
+  // Original gentle synthesized melody, no external music file.
+  const notes = [261.63,329.63,392.00,329.63,293.66,349.23,392.00,349.23];
+  let i = 0;
+
+  function playNote(){
+   if(!musicOn || !audioContext) return;
+   const osc = audioContext.createOscillator();
+   const gain = audioContext.createGain();
+   osc.type = "sine";
+   osc.frequency.value = notes[i % notes.length];
+   gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+   gain.gain.exponentialRampToValueAtTime(0.045,audioContext.currentTime+0.15);
+   gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+1.4);
+   osc.connect(gain);
+   gain.connect(audioContext.destination);
+   osc.start();
+   osc.stop(audioContext.currentTime+1.5);
+   i++;
+  }
+  playNote();
+  musicTimer = setInterval(playNote,700);
+ }catch(e){
+  console.log("Audio unavailable",e);
  }
 }
 
-document.getElementById("photo").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=function(event){
-  photoData=event.target.result;
-  document.getElementById("photoPreview").src=photoData;
-  document.getElementById("photoPreview").style.display="block";
-  document.getElementById("showPhoto").src=photoData;
-  document.getElementById("showPhoto").style.display="block";
+function stopMusic(){
+ musicOn = false;
+ if(musicTimer) clearInterval(musicTimer);
+ musicTimer = null;
+ $("musicBtn").textContent = "🎵 Play Music";
+}
+
+$("startBtn").addEventListener("click",()=>{
+ startMusic();
+ $("startScreen").classList.add("hidden");
+ $("nameScreen").classList.remove("hidden");
+ speak("Welcome to Surprise World!");
+});
+
+$("continueBtn").addEventListener("click",()=>{
+ const name = $("recipientName").value.trim();
+ if(!name){
+  alert("Please enter your name first.");
+  return;
+ }
+ $("nameScreen").classList.add("hidden");
+ $("birthdayScreen").classList.remove("hidden");
+ $("nameHeading").textContent = "Welcome, " + name + "! ❤️";
+ speak("Welcome " + name + "! Happy Birthday! This special surprise is for you.");
+ showMessage();
+});
+
+function showMessage(){
+ const lang = $("language").value;
+ $("shortMessage").textContent = messages[lang];
+}
+
+$("language").addEventListener("change",showMessage);
+
+$("fullLetterBtn").addEventListener("click",()=>{
+ const letter = $("letter");
+ letter.classList.toggle("hidden");
+ if(!letter.classList.contains("hidden")){
+  letter.textContent = originalLetter;
+  $("fullLetterBtn").textContent = "💌 Hide Special Letter";
+ }else{
+  $("fullLetterBtn").textContent = "💌 Read Special Letter";
+ }
+});
+
+function turnOffCandles(){
+ if(candlesOut) return;
+ candlesOut = true;
+ $("candles").innerHTML = '<span class="candle">✨</span><span class="candle">✨</span><span class="candle">✨</span>';
+ $("celebration").classList.remove("hidden");
+ $("micStatus").textContent = "🎉 Candles are out! Happy Birthday!";
+ speak("Amazing! Happy Birthday! May all your wishes come true!");
+ stopMicrophone();
+}
+
+$("extinguishBtn").addEventListener("click",turnOffCandles);
+
+async function stopMicrophone(){
+ if(micFrame) cancelAnimationFrame(micFrame);
+ micFrame = null;
+ if(micStream){
+  micStream.getTracks().forEach(track=>track.stop());
+  micStream = null;
+ }
+}
+
+$("blowBtn").addEventListener("click",async()=>{
+ if(candlesOut) return;
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  $("micStatus").textContent = "Microphone not supported. Use the button instead.";
+  return;
+ }
+ try{
+  $("micStatus").textContent = "Allow microphone access, then blow gently!";
+  micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!audioContext) audioContext = new AudioCtx();
+  if(audioContext.state === "suspended") await audioContext.resume();
+
+  const source = audioContext.createMediaStreamSource(micStream);
+  const analyser = audioContext.createAnalyser();
+  analyser.fftSize = 1024;
+  source.connect(analyser);
+  const data = new Uint8Array(analyser.fftSize);
+  let loudFrames = 0;
+
+  function listen(){
+   if(candlesOut) return;
+   analyser.getByteTimeDomainData(data);
+   let sum = 0;
+   for(let i=0;i<data.length;i++){
+    const v = (data[i]-128)/128;
+    sum += v*v;
+   }
+   const volume = Math.sqrt(sum/data.length);
+   if(volume > 0.13) loudFrames++;
+   else loudFrames = Math.max(0,loudFrames-1);
+
+   if(loudFrames > 12){
+    turnOffCandles();
+    return;
+   }
+   micFrame = requestAnimationFrame(listen);
+  }
+  listen();
+  $("micStatus").textContent = "Microphone is listening. Blow towards your phone!";
+ }catch(e){
+  $("micStatus").textContent = "Microphone permission unavailable. Use Turn Off Candles.";
+ }
+});
+
+$("photoInput").addEventListener("change",event=>{
+ const file = event.target.files[0];
+ if(!file) return;
+ const reader = new FileReader();
+ reader.onload = e=>{
+  $("photoPreview").src = e.target.result;
+  $("photoPreview").classList.remove("hidden");
  };
  reader.readAsDataURL(file);
 });
 
-function speak(){
- if(!("speechSynthesis" in window)){
-  alert("Voice is not supported in this browser.");
-  return;
- }
- speechSynthesis.cancel();
- let msg=new SpeechSynthesisUtterance(
-  "Happy Birthday! May Allah bless you with happiness, success and peace. May all your good wishes come true. Have a beautiful birthday!"
- );
- msg.lang="en-US";
- msg.rate=0.85;
- speechSynthesis.speak(msg);
-}
+$("musicBtn").addEventListener("click",()=>{
+ if(musicOn) stopMusic();
+ else startMusic();
+});
 
-function shareMessage(){
- const text="Happy Birthday! ❤️🎂\n\n"+document.getElementById("message").innerText+"\n\nMy Birthday Surprise:\n"+window.location.href;
- if(navigator.share){
-  navigator.share({title:"Birthday Surprise ❤️",text:text,url:window.location.href}).catch(()=>{});
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(text).then(()=>alert("Birthday message copied!"));
- }else{
-  alert("Please copy and share the website link: "+window.location.href);
+$("shareBtn").addEventListener("click",async()=>{
+ const shareData = {
+  title:"Surprise World ❤️",
+  text:"You have a special birthday surprise waiting for you!",
+  url:window.location.href
+ };
+ try{
+  if(navigator.share) await navigator.share(shareData);
+  else if(navigator.clipboard){
+   await navigator.clipboard.writeText(window.location.href);
+   alert("Website link copied! You can share it now.");
+  }else{
+   prompt("Copy this website link:",window.location.href);
+  }
+ }catch(e){
+  console.log("Share cancelled",e);
  }
-}
+});
+
+$("replayBtn").addEventListener("click",()=>{
+ const name = $("recipientName").value.trim();
+ speak(name ? "Welcome to Surprise World, " + name + "! Happy Birthday!" : "Welcome to Surprise World!");
+});
+
+window.addEventListener("beforeunload",()=>{
+ stopMicrophone();
+ stopMusic();
+});
 </script>
-
 </body>
 </html>
