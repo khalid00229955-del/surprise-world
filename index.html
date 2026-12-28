@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surprise World ❤️</title>
+<title>Surprise World ✨</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -11,141 +11,211 @@ body{
  font-family:Georgia,serif;text-align:center;
 }
 .page{
- min-height:100vh;padding:35px 18px 50px;
+ min-height:100vh;padding:25px 14px;
  display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at top,#30200c,#080808 65%);
 }
 .panel{
- width:100%;max-width:520px;
- background:linear-gradient(145deg,#17130b,#080808);
- border:1px solid #b78b35;border-radius:22px;
- padding:28px 20px;box-shadow:0 0 30px #c18b3022;
+ width:100%;max-width:540px;padding:28px 18px;
+ border:1px solid #bd9449;border-radius:22px;
+ background:linear-gradient(145deg,#19140c,#080808);
+ box-shadow:0 0 35px #d3a64b25;
 }
-h1,h2{color:#e9c56b}
-h1{font-size:35px;margin:10px 0}
-h2{font-size:25px}
+h1{font-size:34px;color:#f2d18a}
+h2{color:#edc979}
 p{line-height:1.8;color:#eee}
 .gold{color:#e9c56b}
-button,select,input{
- font:inherit;border-radius:12px;padding:13px;
-}
 button{
- border:1px solid #e6c16c;background:#bd913c;color:#120d04;
- font-weight:bold;cursor:pointer;margin:7px;
+ padding:13px 19px;margin:7px;border-radius:30px;
+ border:1px solid #e8c77b;background:#bd913c;
+ color:#160f04;font-weight:bold;font-size:15px;
+ cursor:pointer;
 }
-button.secondary{background:transparent;color:#f2d58e}
-button:disabled{opacity:.5}
+button.secondary{background:transparent;color:#f3d99e}
 input,select{
- width:100%;background:#171717;color:white;
- border:1px solid #9c7838;margin:10px 0;
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #a9823d;border-radius:12px;
+ background:#171717;color:white;font-size:16px;
 }
 .hidden{display:none!important}
 .gift{font-size:85px;animation:bounce 1.5s infinite}
 @keyframes bounce{50%{transform:translateY(-12px)}}
-#cake{font-size:95px;margin:15px 0}
-.candle{display:inline-block;font-size:30px;margin:0 4px}
-#letter{
- text-align:left;white-space:pre-line;
- line-height:2;font-size:17px;
- color:#f7e8c5;margin-top:20px;
+.small{font-size:12px;color:#bda979}
+hr{border:0;border-top:1px solid #765b2c;margin:25px 0}
+
+/* Birthday cake */
+.cake-area{height:260px;position:relative;margin:15px auto 0}
+.cake{
+ position:absolute;bottom:25px;left:50%;
+ transform:translateX(-50%);width:245px;height:125px;
+ border-radius:14px 14px 25px 25px;
+ background:linear-gradient(90deg,#75401e,#d28a4e,#8a4b25);
+ box-shadow:0 12px 15px #000;
 }
-.photo{
+.cake:before{
+ content:"";position:absolute;top:-20px;left:0;
+ width:100%;height:36px;border-radius:50%;
+ background:linear-gradient(#fff0d6,#e7b9a2);
+}
+.cake:after{
+ content:"";position:absolute;top:2px;left:0;
+ width:100%;height:18px;border-radius:50%;
+ background:#f8e2c7;
+}
+.cake-bottom{
+ position:absolute;bottom:12px;left:50%;
+ transform:translateX(-50%);
+ width:275px;height:35px;border-radius:50%;
+ background:linear-gradient(#f3d6a1,#a8793c);
+}
+.icing{
+ position:absolute;top:12px;left:0;width:100%;height:25px;
+ background:#ffe0c3;border-radius:0 0 15px 15px;
+ z-index:2;
+}
+.icing:after{
+ content:"";position:absolute;left:15px;right:15px;top:12px;
+ height:24px;
+ background:radial-gradient(circle at 10px 0,#ffe0c3 12px,transparent 13px);
+ background-size:35px 30px;
+}
+.candle-row{
+ position:absolute;bottom:165px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:25px;z-index:4;
+}
+.candle{
+ width:12px;height:48px;position:relative;
+ border-radius:4px;
+ background:repeating-linear-gradient(45deg,#fff0bd 0 5px,#bd8a39 5px 9px);
+}
+.flame{
+ position:absolute;top:-22px;left:1px;
+ width:10px;height:18px;border-radius:60% 40% 60% 40%;
+ background:radial-gradient(#fff,#ffdd55,#ff861e);
+ box-shadow:0 0 14px #ffad32;
+ animation:flicker .45s infinite alternate;
+}
+@keyframes flicker{
+ from{transform:rotate(-7deg) scale(.9)}
+ to{transform:rotate(7deg) scale(1.1)}
+}
+.candle.off .flame{display:none}
+.cake-decoration{
+ position:absolute;top:52px;left:0;width:100%;
+ color:#ffe4a8;font-size:22px;z-index:3;
+}
+#photoPreview{
  width:100%;max-height:300px;object-fit:contain;
  border-radius:15px;margin-top:15px;
 }
-.small{font-size:13px;color:#bca77c}
-hr{border:0;border-top:1px solid #8d6b32;margin:22px 0}
+#letter{
+ text-align:left;white-space:pre-line;
+ line-height:2;font-size:16px;color:#f7e8c5;
+ margin-top:20px;
+}
+#celebration{animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.confetti{font-size:35px;letter-spacing:8px}
 footer{color:#a99570;font-size:12px;margin-top:25px}
 </style>
 </head>
-<body>
 
+<body>
 <main class="page">
 <section class="panel">
 
-<!-- WELCOME SCREEN -->
 <div id="startScreen">
  <div class="gift">🎁</div>
  <h1>Surprise World</h1>
  <p class="gold">✨ A Special Birthday Surprise ✨</p>
- <p>Something beautiful is waiting for you...</p>
+ <p>A beautiful surprise is waiting for you.</p>
  <button id="startBtn">🎉 START SURPRISE</button>
- <p class="small">Tap to begin your surprise</p>
+ <p class="small">Tap to open your surprise</p>
 </div>
 
-<!-- NAME SCREEN -->
 <div id="nameScreen" class="hidden">
  <div style="font-size:55px">🌹</div>
- <h2>Welcome to Surprise World!</h2>
+ <h1>Welcome to Surprise World!</h1>
  <p>What's your name?</p>
- <input id="recipientName" type="text" maxlength="35"
- placeholder="Enter your name">
+ <input id="recipientName" maxlength="35" placeholder="Enter your name">
  <button id="continueBtn">CONTINUE ❤️</button>
 </div>
 
-<!-- BIRTHDAY SCREEN -->
 <div id="birthdayScreen" class="hidden">
- <div style="font-size:45px">👑</div>
+ <div style="font-size:40px">👑</div>
  <h1>Happy Birthday!</h1>
- <h2 id="nameHeading" class="gold"></h2>
- <p>Today is your special day! ❤️</p>
+ <h2 id="nameHeading"></h2>
+ <p class="gold">Today is your special day ❤️</p>
 
- <div id="cake">🎂</div>
- <div id="candles">
-  <span class="candle">🕯️</span>
-  <span class="candle">🕯️</span>
-  <span class="candle">🕯️</span>
+ <div class="cake-area">
+  <div class="cake-bottom"></div>
+  <div class="cake">
+   <div class="icing"></div>
+   <div class="cake-decoration">✦ ♥ ✦ ♥ ✦</div>
+  </div>
+  <div class="candle-row" id="candles">
+   <div class="candle"><span class="flame"></span></div>
+   <div class="candle"><span class="flame"></span></div>
+   <div class="candle"><span class="flame"></span></div>
+  </div>
  </div>
 
- <p class="gold">Make a wish and blow out the candles!</p>
+ <h2>🎂 Make a Wish!</h2>
+ <p>Blow out the candles or tap the button below.</p>
  <button id="blowBtn">🎤 Blow Candles</button>
  <button id="extinguishBtn" class="secondary">✨ Turn Off Candles</button>
  <p id="micStatus" class="small"></p>
 
  <div id="celebration" class="hidden">
-  <h2>🎉 Your Wish Is Special! 🎉</h2>
-  <p>May your life always be filled with happiness, peace and blessings. ❤️</p>
-  <div style="font-size:35px">🎊 🌹 🎊</div>
+  <h2>🎉 Happy Birthday! 🎉</h2>
+  <div class="confetti">🎊 🌹 🎊</div>
+  <p>May Allah bless you with happiness, peace and success. Ameen! ❤️</p>
  </div>
 
  <hr>
- <h2>A Special Message ❤️</h2>
-
+ <h2>A Special Birthday Message 💌</h2>
  <select id="language">
   <option value="ur">اردو</option>
   <option value="roman">Roman Urdu</option>
   <option value="en">English</option>
  </select>
-
  <div id="shortMessage"></div>
  <button id="fullLetterBtn" class="secondary">💌 Read Special Letter</button>
  <div id="letter" class="hidden"></div>
 
  <hr>
- <h2>📸 Add a Special Photo</h2>
+ <h2>📸 Add Your Photo</h2>
  <input type="file" id="photoInput" accept="image/*">
- <img id="photoPreview" class="photo hidden" alt="Birthday photo">
+ <img id="photoPreview" class="hidden" alt="Birthday photo">
 
  <hr>
  <button id="musicBtn" class="secondary">🎵 Pause Music</button>
  <button id="shareBtn">📲 Share Surprise</button>
- <button id="replayBtn" class="secondary">🔁 Replay Welcome</button>
+ <button id="replayBtn" class="secondary">🔊 Replay Welcome</button>
+
+ <p class="small">Music: Reverie by Scott Buckley, CC BY 4.0</p>
+ <p class="small">Music credit: Scott Buckley / free-stock-music.com</p>
 </div>
 
 <footer>Made with ❤️ | Surprise World</footer>
 </section>
 </main>
 
+<!-- Actual instrumental audio -->
+<audio id="backgroundMusic"
+ src="https://www.free-stock-music.com/music/scott-buckley/mp3/scott-buckley-reverie.mp3"
+ loop preload="auto"></audio>
+
 <script>
 const $ = id => document.getElementById(id);
 
-let audioContext = null;
-let musicTimer = null;
-let musicOn = false;
-let micStream = null;
-let micFrame = null;
-let candlesOut = false;
+let musicPlaying=false;
+let micStream=null;
+let animationFrame=null;
+let candlesOut=false;
 
-const originalLetter = `❤️ میری ہونے والی ہمسفر، میری محبت کے نام ❤️
+const letterText = `❤️ میری ہونے والی ہمسفر، میری محبت کے نام ❤️
 
 سالگرہ بہت بہت مبارک ہو میری جان! 🥰
 
@@ -193,219 +263,197 @@ Happy Birthday Mare Piyare si Jan Wife! ❤️👑
 
 تم بہت خاص ہو، اور ہمیشہ میرے دل کی خاص رہو گی۔ ❤️`;
 
-const messages = {
- ur: "سالگرہ بہت بہت مبارک ہو! ❤️ اللہ تمہیں ہمیشہ خوش رکھے، صحت، کامیابی اور سکون عطا فرمائے۔ آمین! 🤲",
- roman: "Salgirah bohat bohat mubarak ho! ❤️ Allah tumhein hamesha khush rakhe, sehat, kamyabi aur sukoon ata farmaye. Ameen! 🤲",
- en: "Happy Birthday! ❤️ May your life always be filled with happiness, good health, success and endless blessings. 🎂"
+const messages={
+ ur:"سالگرہ بہت بہت مبارک ہو! ❤️ اللہ تمہیں ہمیشہ خوش رکھے اور تمہاری ہر جائز خواہش پوری کرے۔ آمین! 🤲",
+ roman:"Salgirah bohat bohat mubarak ho! ❤️ Allah tumhein hamesha khush rakhe aur tumhari har jaiz khwahish poori kare. Ameen! 🤲",
+ en:"Happy Birthday! ❤️ May Allah bless you with happiness, good health, peace and success. Ameen! 🎂"
 };
 
-function speak(text){
- if(!("speechSynthesis" in window)) return;
- speechSynthesis.cancel();
- const utterance = new SpeechSynthesisUtterance(text);
- utterance.lang = "en-US";
- utterance.rate = 0.88;
- utterance.pitch = 1;
- const voices = speechSynthesis.getVoices();
- const maleVoice = voices.find(v =>
-   /male|david|mark|daniel|james|guy/i.test(v.name)
- );
- const englishVoice = voices.find(v => v.lang && v.lang.startsWith("en"));
- if(maleVoice) utterance.voice = maleVoice;
- else if(englishVoice) utterance.voice = englishVoice;
- speechSynthesis.speak(utterance);
+/* Choose the best available English male system voice */
+function getEnglishVoice(){
+ const voices=speechSynthesis.getVoices();
+ const english=voices.filter(v=>v.lang && v.lang.toLowerCase().startsWith("en"));
+ const preferred=english.find(v=>/google uk english male|david|daniel|mark|guy|james|aaron|arthur|fred/i.test(v.name));
+ return preferred || english.find(v=>/male/i.test(v.name)) || english[0] || null;
 }
 
-function startMusic(){
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  $("micStatus").textContent="Speech voice is not supported on this browser.";
+  return;
+ }
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="en-US";
+ msg.rate=0.88;
+ msg.pitch=0.85;
+ msg.volume=1;
+ const voice=getEnglishVoice();
+ if(voice) msg.voice=voice;
+ speechSynthesis.speak(msg);
+}
+
+async function playMusic(){
+ const audio=$("backgroundMusic");
  try{
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!AudioCtx) return;
-  if(!audioContext) audioContext = new AudioCtx();
-  if(audioContext.state === "suspended") audioContext.resume();
-  if(musicOn) return;
-  musicOn = true;
-  $("musicBtn").textContent = "🎵 Pause Music";
-
-  // Original gentle synthesized melody, no external music file.
-  const notes = [261.63,329.63,392.00,329.63,293.66,349.23,392.00,349.23];
-  let i = 0;
-
-  function playNote(){
-   if(!musicOn || !audioContext) return;
-   const osc = audioContext.createOscillator();
-   const gain = audioContext.createGain();
-   osc.type = "sine";
-   osc.frequency.value = notes[i % notes.length];
-   gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-   gain.gain.exponentialRampToValueAtTime(0.045,audioContext.currentTime+0.15);
-   gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+1.4);
-   osc.connect(gain);
-   gain.connect(audioContext.destination);
-   osc.start();
-   osc.stop(audioContext.currentTime+1.5);
-   i++;
-  }
-  playNote();
-  musicTimer = setInterval(playNote,700);
- }catch(e){
-  console.log("Audio unavailable",e);
+  audio.volume=0.35;
+  await audio.play();
+  musicPlaying=true;
+  $("musicBtn").textContent="🎵 Pause Music";
+ }catch(error){
+  musicPlaying=false;
+  $("micStatus").textContent="Music could not load. Check your internet connection.";
+  $("musicBtn").textContent="🎵 Play Music";
  }
 }
 
-function stopMusic(){
- musicOn = false;
- if(musicTimer) clearInterval(musicTimer);
- musicTimer = null;
- $("musicBtn").textContent = "🎵 Play Music";
+function pauseMusic(){
+ $("backgroundMusic").pause();
+ musicPlaying=false;
+ $("musicBtn").textContent="🎵 Play Music";
 }
 
-$("startBtn").addEventListener("click",()=>{
- startMusic();
+$("startBtn").addEventListener("click",async()=>{
  $("startScreen").classList.add("hidden");
  $("nameScreen").classList.remove("hidden");
+ await playMusic();
  speak("Welcome to Surprise World!");
 });
 
 $("continueBtn").addEventListener("click",()=>{
- const name = $("recipientName").value.trim();
+ const name=$("recipientName").value.trim();
  if(!name){
   alert("Please enter your name first.");
   return;
  }
  $("nameScreen").classList.add("hidden");
  $("birthdayScreen").classList.remove("hidden");
- $("nameHeading").textContent = "Welcome, " + name + "! ❤️";
- speak("Welcome " + name + "! Happy Birthday! This special surprise is for you.");
+ $("nameHeading").textContent="Welcome, "+name+"! ❤️";
+ speak("Welcome "+name+". Happy Birthday! This special surprise is for you.");
  showMessage();
 });
 
 function showMessage(){
- const lang = $("language").value;
- $("shortMessage").textContent = messages[lang];
+ $("shortMessage").textContent=messages[$("language").value];
 }
-
 $("language").addEventListener("change",showMessage);
 
 $("fullLetterBtn").addEventListener("click",()=>{
- const letter = $("letter");
+ const letter=$("letter");
  letter.classList.toggle("hidden");
  if(!letter.classList.contains("hidden")){
-  letter.textContent = originalLetter;
-  $("fullLetterBtn").textContent = "💌 Hide Special Letter";
+  letter.textContent=letterText;
+  $("fullLetterBtn").textContent="💌 Hide Special Letter";
  }else{
-  $("fullLetterBtn").textContent = "💌 Read Special Letter";
+  $("fullLetterBtn").textContent="💌 Read Special Letter";
  }
 });
 
+async function stopMicrophone(){
+ if(animationFrame) cancelAnimationFrame(animationFrame);
+ animationFrame=null;
+ if(micStream){
+  micStream.getTracks().forEach(t=>t.stop());
+  micStream=null;
+ }
+}
+
 function turnOffCandles(){
- if(candlesOut) return;
- candlesOut = true;
- $("candles").innerHTML = '<span class="candle">✨</span><span class="candle">✨</span><span class="candle">✨</span>';
+ if(candlesOut)return;
+ candlesOut=true;
+ document.querySelectorAll(".candle").forEach(c=>c.classList.add("off"));
  $("celebration").classList.remove("hidden");
- $("micStatus").textContent = "🎉 Candles are out! Happy Birthday!";
- speak("Amazing! Happy Birthday! May all your wishes come true!");
+ $("micStatus").textContent="🎉 You did it! Happy Birthday!";
  stopMicrophone();
+ speak("Amazing! Happy Birthday! May all your wishes come true!");
 }
 
 $("extinguishBtn").addEventListener("click",turnOffCandles);
 
-async function stopMicrophone(){
- if(micFrame) cancelAnimationFrame(micFrame);
- micFrame = null;
- if(micStream){
-  micStream.getTracks().forEach(track=>track.stop());
-  micStream = null;
- }
-}
-
 $("blowBtn").addEventListener("click",async()=>{
- if(candlesOut) return;
+ if(candlesOut)return;
  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  $("micStatus").textContent = "Microphone not supported. Use the button instead.";
+  $("micStatus").textContent="Microphone is not supported. Use the button instead.";
   return;
  }
  try{
-  $("micStatus").textContent = "Allow microphone access, then blow gently!";
-  micStream = await navigator.mediaDevices.getUserMedia({audio:true});
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!audioContext) audioContext = new AudioCtx();
-  if(audioContext.state === "suspended") await audioContext.resume();
-
-  const source = audioContext.createMediaStreamSource(micStream);
-  const analyser = audioContext.createAnalyser();
-  analyser.fftSize = 1024;
+  $("micStatus").textContent="Allow microphone permission, then blow gently!";
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const AC=window.AudioContext || window.webkitAudioContext;
+  const ctx=new AC();
+  const source=ctx.createMediaStreamSource(micStream);
+  const analyser=ctx.createAnalyser();
+  analyser.fftSize=1024;
   source.connect(analyser);
-  const data = new Uint8Array(analyser.fftSize);
-  let loudFrames = 0;
+  const data=new Uint8Array(analyser.fftSize);
+  let loud=0;
 
   function listen(){
-   if(candlesOut) return;
+   if(candlesOut)return;
    analyser.getByteTimeDomainData(data);
-   let sum = 0;
+   let sum=0;
    for(let i=0;i<data.length;i++){
-    const v = (data[i]-128)/128;
-    sum += v*v;
+    const x=(data[i]-128)/128;
+    sum+=x*x;
    }
-   const volume = Math.sqrt(sum/data.length);
-   if(volume > 0.13) loudFrames++;
-   else loudFrames = Math.max(0,loudFrames-1);
-
-   if(loudFrames > 12){
+   const volume=Math.sqrt(sum/data.length);
+   if(volume>0.12)loud++;
+   else loud=Math.max(0,loud-1);
+   if(loud>12){
     turnOffCandles();
+    ctx.close();
     return;
    }
-   micFrame = requestAnimationFrame(listen);
+   animationFrame=requestAnimationFrame(listen);
   }
   listen();
-  $("micStatus").textContent = "Microphone is listening. Blow towards your phone!";
- }catch(e){
-  $("micStatus").textContent = "Microphone permission unavailable. Use Turn Off Candles.";
+  $("micStatus").textContent="Listening... Blow towards your microphone!";
+ }catch(error){
+  $("micStatus").textContent="Microphone permission was not given. Use Turn Off Candles.";
  }
 });
 
-$("photoInput").addEventListener("change",event=>{
- const file = event.target.files[0];
- if(!file) return;
- const reader = new FileReader();
- reader.onload = e=>{
-  $("photoPreview").src = e.target.result;
+$("photoInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=event=>{
+  $("photoPreview").src=event.target.result;
   $("photoPreview").classList.remove("hidden");
  };
  reader.readAsDataURL(file);
 });
 
 $("musicBtn").addEventListener("click",()=>{
- if(musicOn) stopMusic();
- else startMusic();
+ if(musicPlaying)pauseMusic();
+ else playMusic();
 });
 
 $("shareBtn").addEventListener("click",async()=>{
- const shareData = {
-  title:"Surprise World ❤️",
-  text:"You have a special birthday surprise waiting for you!",
-  url:window.location.href
+ const data={
+  title:"Surprise World",
+  text:"A special birthday surprise is waiting for you!",
+  url:location.href
  };
  try{
-  if(navigator.share) await navigator.share(shareData);
-  else if(navigator.clipboard){
-   await navigator.clipboard.writeText(window.location.href);
-   alert("Website link copied! You can share it now.");
-  }else{
-   prompt("Copy this website link:",window.location.href);
+  if(navigator.share)await navigator.share(data);
+  else{
+   await navigator.clipboard.writeText(location.href);
+   alert("Website link copied!");
   }
  }catch(e){
-  console.log("Share cancelled",e);
+  console.log(e);
  }
 });
 
 $("replayBtn").addEventListener("click",()=>{
- const name = $("recipientName").value.trim();
- speak(name ? "Welcome to Surprise World, " + name + "! Happy Birthday!" : "Welcome to Surprise World!");
+ const name=$("recipientName").value.trim();
+ speak(name?"Welcome to Surprise World, "+name+"! Happy Birthday!":"Welcome to Surprise World!");
 });
 
 window.addEventListener("beforeunload",()=>{
  stopMicrophone();
- stopMusic();
+ pauseMusic();
 });
 </script>
 </body>
