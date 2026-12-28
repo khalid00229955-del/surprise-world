@@ -4,7 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surprise World ✨</title>
-<style>
+<style> 
+ .gift-box{
+  font-size:85px;
+  cursor:pointer;
+  margin:20px auto;
+  animation:bounce 1.5s infinite;
+}
+.tap-text{
+  color:#e8c36b;
+  font-size:20px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:#fff;font-family:Georgia,serif;text-align:center}
 header{padding:65px 15px 45px;background:radial-gradient(circle,#493511,#090909 70%)}
@@ -26,6 +42,8 @@ footer{padding:30px;color:#c9a75d}
 </style>
 </head>
 <body>
+ <div class="gift-box" onclick="openGift()">🎁</div>
+<div class="tap-text">✨ TAP YOUR SURPRISE ✨</div>
 <header>
 <div class="gold">✦ ✧ ✦</div>
 <h1>Surprise World</h1>
@@ -157,6 +175,10 @@ function share(){
  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Message copied!"));
  else alert(text);
 }
+ function openGift(){
+  alert("Happy Birthday! Your Surprise Is Ready ❤️");
+}
+</script>
 </script>
 </body>
 </html>
